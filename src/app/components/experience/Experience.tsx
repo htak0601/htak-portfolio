@@ -1,5 +1,5 @@
-import TimelineItem from "@/app/components/TimelineItem"
 import Image from "next/image"
+import TimelineItem from "./TimelineItem"
 
 export default function Experience() {
   return (
