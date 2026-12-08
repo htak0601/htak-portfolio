@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { pretendard } from "./fonts"
 import "./globals.css"
-import ScrollTopButton from "./components/ScrollTopButton"
+import ScrollTopButton from "./components/common/ScrollTopButton"
 
 export const metadata: Metadata = {
   title: "이형탁 | Frontend Developer",

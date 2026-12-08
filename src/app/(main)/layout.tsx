@@ -1,4 +1,4 @@
-import Navbar from "../components/NavBar"
+import Navbar from "../components/header/NavBar"
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
   return (

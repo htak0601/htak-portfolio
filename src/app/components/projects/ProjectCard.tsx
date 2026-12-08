@@ -1,32 +1,48 @@
 import Image from "next/image"
+import Link from "next/link"
 import { ExternalLink } from "lucide-react"
 import { FaGithub } from "react-icons/fa"
+import Skills from "./ui/Skills"
 
-import Link from "next/link"
-import { Project } from "../../types/project"
-
-interface ProjectCardProps {
-  project: Project
+type ProjectCardProps = {
+  slug: string
+  title: string
+  category: string
+  period: string
+  members: string
+  skills: string[]
+  image: string
+  githubUrl?: string
+  deployUrl?: string
 }
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({
+  slug,
+  title,
+  category,
+  period,
+  members,
+  skills,
+  image,
+  githubUrl,
+  deployUrl,
+}: ProjectCardProps) {
   return (
     <article className="flex flex-col">
       {/* Thumbnail */}
       <Link
-        href={`/projects/${project.slug}`}
-        className="group relative block overflow-hidden md:rounded-3xl"
+        href={`/projects/${slug}`}
+        className="group relative block overflow-hidden md:rounded-xl"
       >
         <div className="relative aspect-square w-full">
           <Image
-            src={project.image}
-            alt={project.title}
+            src={image}
+            alt={title}
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>
 
-        {/* Thumbnail title */}
         <div className="absolute inset-0 flex items-center justify-center bg-black/40 transition-all duration-300 group-hover:bg-black/50">
           <div className="text-center text-white">
             <p className="text-sm tracking-[0.25em] uppercase opacity-80">Project Overview</p>
@@ -42,44 +58,50 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       {/* Content */}
       <div className="mt-5">
         <div className="flex items-center justify-between px-5 md:px-0">
-          <span className="text-sm font-semibold text-zinc-500">{project.category}</span>
+          <span className="text-sm font-semibold text-zinc-500">{category}</span>
 
           <div className="flex gap-3">
-            {project.githubUrl && (
-              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+            {githubUrl && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${title} GitHub`}
+              >
                 <FaGithub size={18} className="transition-opacity hover:opacity-60" />
               </a>
             )}
 
-            {project.deployUrl && (
-              <a href={project.deployUrl} target="_blank" rel="noopener noreferrer">
+            {deployUrl && (
+              <a
+                href={deployUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${title} 배포 사이트`}
+              >
                 <ExternalLink size={18} className="transition-opacity hover:opacity-60" />
               </a>
             )}
           </div>
         </div>
 
-        <h3 className="mt-1 px-5 text-2xl font-bold md:px-0">{project.title}</h3>
+        <h3 className="mt-1 px-5 text-2xl font-bold md:px-0">{title}</h3>
 
         <div className="mt-5 border-t border-zinc-500 px-5 pt-5 md:px-0">
           <div className="flex flex-col gap-1">
             <div className="flex gap-2">
               <p className="text-sm font-semibold">제작 기간</p>
-              <p className="text-sm text-zinc-500">{project.period}</p>
+              <p className="text-sm text-zinc-500">{period}</p>
             </div>
 
             <div className="flex gap-2">
               <p className="text-sm font-semibold">제작 인원</p>
-              <p className="text-sm text-zinc-500">{project.members}</p>
+              <p className="text-sm text-zinc-500">{members}</p>
             </div>
           </div>
 
           <div className="mt-2 flex flex-wrap gap-2">
-            {project.skills.map((skill) => (
-              <span key={skill} className="rounded-full border border-zinc-300 px-3 py-1 text-sm">
-                {skill}
-              </span>
-            ))}
+            <Skills skills={skills} />
           </div>
         </div>
       </div>

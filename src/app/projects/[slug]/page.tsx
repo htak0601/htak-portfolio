@@ -1,53 +1,44 @@
-import { notFound } from "next/navigation"
-import { PROJECTS } from "@/app/data/ProjectData"
-import { PROJECT_DETAILS } from "@/app/data/ProjectDetailData"
-
+import { projects } from "@/app/components/projects/data/projects"
+import Image from "next/image"
 import Link from "next/link"
-import ProjectHero from "./components/ProjectHero"
-import Skills from "./components/Skills"
-import ProjectFeatures from "./components/ProjectFeatures"
-import Troubleshooting from "./components/Troubleshooting"
-import Achievement from "./components/Achievement"
+import { notFound } from "next/navigation"
 
-interface ProjectDetailPageProps {
-  params: Promise<{
-    slug: string
-  }>
+type ProjectDetailPageProps = {
+  params: Promise<{ slug: string }>
 }
 
 export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   const { slug } = await params
+  const project = projects[slug as keyof typeof projects]
 
-  const project = PROJECTS.find((project) => project.slug === slug)
+  if (!project) notFound()
 
-  if (!project) {
-    notFound()
-  }
-
-  const detail = PROJECT_DETAILS[project.slug]
-
-  if (!detail) {
-    notFound()
-  }
+  const Detail = project.detail
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-16">
-      <Link
-        href="/#projects"
-        className="rounded-3xl border border-zinc-300 px-3 py-4 text-sm text-zinc-500 transition hover:text-zinc-900"
-      >
-        ← 프로젝트 목록으로
-      </Link>
+    <main className="mx-auto max-w-6xl px-6 py-6 md:px-8 md:py-8">
+      <div className="mb-6">
+        <Link
+          href="/#projects"
+          className="inline-flex rounded-3xl border border-zinc-300 px-4 py-2 text-sm text-zinc-500 transition hover:text-zinc-900"
+        >
+          ← 프로젝트 목록으로
+        </Link>
+      </div>
 
-      <ProjectHero project={project} description={detail.description} />
+      <section>
+        <Image
+          src={project.thumbnail}
+          alt={`${project.title} 프로젝트 썸네일`}
+          width={1600}
+          height={900}
+          className="w-full rounded-2xl"
+        />
 
-      <Skills skills={project.skills} />
+        <h1 className="mt-8 text-4xl font-bold md:text-5xl">{project.title}</h1>
+      </section>
 
-      <ProjectFeatures features={detail.features} />
-
-      <Troubleshooting items={detail.troubleshooting} />
-
-      <Achievement achievements={detail.achievements} />
+      <Detail skills={project.skills} />
     </main>
   )
 }

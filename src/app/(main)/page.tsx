@@ -1,8 +1,8 @@
-import About from "../setctions/about/About"
-import Contact from "../setctions/contact/Contact"
-import Experience from "../setctions/experience/Experience"
-import Hero from "../setctions/hero/Hero"
-import Projects from "../setctions/projects/Projects"
+import About from "../components/about/About"
+import Contact from "../components/contact/Contact"
+import Experience from "../components/experience/Experience"
+import Hero from "../components/hero/Hero"
+import Projects from "../components/projects/Projects"
 
 export default function Home() {
   return (
