@@ -32,18 +32,18 @@ export default function ProjectCard({
       {/* Thumbnail */}
       <Link
         href={`/projects/${slug}`}
-        className="group relative block overflow-hidden md:rounded-xl"
+        className="group relative block overflow-hidden rounded-t-3xl"
       >
-        <div className="relative aspect-square w-full">
+        <div className="relative aspect-[3/2] w-full bg-zinc-100">
           <Image
             src={image}
             alt={title}
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-contain transition-transform duration-500 group-hover:scale-125"
           />
         </div>
 
-        <div className="absolute inset-0 flex items-center justify-center bg-black/40 transition-all duration-300 group-hover:bg-black/50">
+        <div className="absolute inset-0 flex items-center justify-center bg-black/50 transition-all duration-300 group-hover:bg-black/60">
           <div className="text-center text-white">
             <p className="text-sm tracking-[0.25em] uppercase opacity-80">Project Overview</p>
 
@@ -56,11 +56,12 @@ export default function ProjectCard({
       </Link>
 
       {/* Content */}
-      <div className="mt-5">
-        <div className="flex items-center justify-between px-5 md:px-0">
+      <div className="flex flex-col pt-3">
+        {/* Category & Links */}
+        <div className="flex items-center justify-between">
           <span className="text-sm font-semibold text-zinc-500">{category}</span>
 
-          <div className="flex gap-3">
+          <div className="flex items-center gap-3">
             {githubUrl && (
               <a
                 href={githubUrl}
@@ -85,22 +86,24 @@ export default function ProjectCard({
           </div>
         </div>
 
-        <h3 className="mt-1 px-5 text-2xl font-bold md:px-0">{title}</h3>
+        {/* Title */}
+        <h3 className="pb-3 text-2xl font-bold">{title}</h3>
 
-        <div className="mt-5 border-t border-zinc-500 px-5 pt-5 md:px-0">
-          <div className="flex flex-col gap-1">
-            <div className="flex gap-2">
-              <p className="text-sm font-semibold">제작 기간</p>
-              <p className="text-sm text-zinc-500">{period}</p>
+        {/* Project Information */}
+        <div className="flex flex-col gap-4 border-t border-black pt-4">
+          <div className="flex flex-col gap-2">
+            <div className="flex gap-3 text-sm">
+              <span className="font-semibold">제작 기간</span>
+              <span className="text-zinc-500">{period}</span>
             </div>
 
-            <div className="flex gap-2">
-              <p className="text-sm font-semibold">제작 인원</p>
-              <p className="text-sm text-zinc-500">{members}</p>
+            <div className="flex gap-3 text-sm">
+              <span className="font-semibold">제작 인원</span>
+              <span className="text-zinc-500">{members}</span>
             </div>
           </div>
 
-          <div className="mt-2 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2">
             <Skills skills={skills} />
           </div>
         </div>

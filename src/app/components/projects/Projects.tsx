@@ -14,7 +14,7 @@ export default function Projects() {
         </header>
 
         {/* Content */}
-        <div className="mt-12 grid grid-cols-1 gap-20 md:mt-16 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-14 px-5 md:mt-16 md:grid-cols-2 md:px-0 xl:grid-cols-3">
           {Object.entries(projects).map(([slug, project]) => (
             <ProjectCard
               key={slug}
