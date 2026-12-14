@@ -6,7 +6,12 @@ export type ProjectDetailProps = {
 
 export type Project = {
   title: string
-  thumbnail: string
+  category: string
+  period: string
+  members: string
   skills: string[]
+  image: string
+  githubUrl?: string
+  deployUrl?: string
   detail: ComponentType<ProjectDetailProps>
 }

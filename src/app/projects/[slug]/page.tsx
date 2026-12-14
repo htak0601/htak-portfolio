@@ -27,14 +27,6 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
       </div>
 
       <section>
-        <Image
-          src={project.thumbnail}
-          alt={`${project.title} 프로젝트 썸네일`}
-          width={1600}
-          height={900}
-          className="w-full rounded-2xl"
-        />
-
         <h1 className="mt-8 text-4xl font-bold md:text-5xl">{project.title}</h1>
       </section>
 
