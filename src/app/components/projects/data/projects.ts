@@ -4,31 +4,39 @@ import ExperiaDetail from "@/app/components/projects/detail/ExperiaDetail"
 import PortfolioDetail from "@/app/components/projects/detail/PortfolioDetail"
 import TrunDetail from "@/app/components/projects/detail/TrunDetail"
 
-export const projects = {
+export const projects: Record<string, Project> = {
   trun: {
     title: "Trun",
-    thumbnail: "/images/img_trun.png",
-    skills: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "shadcn/ui",
-      "Radix UI",
-      "TanStack Query",
-      "Zod",
-    ],
+    category: "팀 프로젝트",
+    period: "2025.12 ~ 2026.01",
+    members: "3인",
+    image: "/images/img_trun.jpg",
+    githubUrl: "https://github.com/codeit-fesi12-4/trun",
+    deployUrl: "https://trun-project.vercel.app/",
+    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Zustand"],
     detail: TrunDetail,
   },
+
   experia: {
     title: "Experia",
-    thumbnail: "/images/img_experia.webp",
-    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Zod"],
+    category: "팀 프로젝트",
+    period: "2025.08 ~ 2025.09",
+    members: "5인",
+    image: "/images/img_experia.jpg",
+    githubUrl: "https://github.com/ExplorerTheArea/Experia",
+    deployUrl: "https://experia-dusky.vercel.app/",
+    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Zustand"],
     detail: ExperiaDetail,
   },
+
   portfolio: {
     title: "웹 포트폴리오",
-    thumbnail: "/images/img_portfolio.png",
-    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    category: "개인 프로젝트",
+    period: "2026.06 ~ 진행중",
+    members: "1인",
+    image: "/images/img_portfolio.jpg",
+    githubUrl: "https://github.com/htak0601/htak-portfolio",
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
     detail: PortfolioDetail,
   },
-} satisfies Record<string, Project>
+}
