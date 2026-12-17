@@ -33,6 +33,7 @@ export const projects: Record<string, Project> = {
     members: "5인",
     image: "/images/img_experia.jpg",
     githubUrl: "https://github.com/ExplorerTheArea/Experia",
+    deployUrl: "https://experia-dusky.vercel.app/",
     skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Zod"],
     detail: ExperiaDetail,
   },
