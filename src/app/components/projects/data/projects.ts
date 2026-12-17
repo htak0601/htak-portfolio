@@ -13,16 +13,7 @@ export const projects: Record<string, Project> = {
     image: "/images/img_trun.jpg",
     githubUrl: "https://github.com/codeit-fesi12-4/trun",
     deployUrl: "https://trun-project.vercel.app/",
-    skills: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "TanStack Query",
-      "shadcn/ui",
-      "Radix UI",
-      "Zod",
-    ],
+    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Zustand"],
     detail: TrunDetail,
   },
 
@@ -34,7 +25,7 @@ export const projects: Record<string, Project> = {
     image: "/images/img_experia.jpg",
     githubUrl: "https://github.com/ExplorerTheArea/Experia",
     deployUrl: "https://experia-dusky.vercel.app/",
-    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Zod"],
+    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Zustand"],
     detail: ExperiaDetail,
   },
 
@@ -45,7 +36,7 @@ export const projects: Record<string, Project> = {
     members: "1인",
     image: "/images/img_portfolio.jpg",
     githubUrl: "https://github.com/htak0601/htak-portfolio",
-    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
     detail: PortfolioDetail,
   },
 }
